@@ -20,6 +20,7 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - Holy Nova healing share and average, plus Holy Nova and Holy Fire damage share
 - Mana-cost check when the buff is hidden
 - Fight and session counts, saved between sessions (`KennyNovaChargeDB`)
+- Finds its own spell IDs: on the first proc it matches the real buff or cast by name and behaviour and saves it, so nothing needs setting up
 - Idle fade, compact strip, click-through when locked, right-click quick menu
 - Blizzard sounds and textures only
 
@@ -30,7 +31,8 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - `/nova sound every|spend|record|off`, `/nova soundfile theme|<name>`
 - `/nova fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/nova meter`: what the damage meter shows for your last fight
-- `/nova learn`, `learn show`, `learn clear`: records spell IDs, buffs and meter lines for checking in game
+- `/nova relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
+- `/nova learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
 - `/nova theme`, `debug`, `report`, `reset` (clears the session)
 
 ## Development

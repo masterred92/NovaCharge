@@ -2,8 +2,7 @@
 --
 -- Forever's talent (wowforeverbuilder, client text): Searing Light gives Holy Fire's periodic damage a 5/10% chance per
 -- tick to make your next Holy Nova cost no mana (and +2/5% Holy damage). Client data (wago.tools db2, build
--- 1.60.1.71037): Searing Light 14909 triggers buff 1284536, which the client names "Holy Purpose" and which zeroes a
--- spell's mana cost. Holy Nova ranks 15237, 15430, 15431, 23455, 23458, 23459, 27799-27801, 27803-27805 (heal and
+-- 1.60.1.71037): Searing Light 14909 triggers buff 1284536, which the client names "Holy Purpose": 10 sec, one charge, -100% mana cost. Holy Nova ranks 15237, 15430, 15431, 23455, 23458, 23459, 27799-27801, 27803-27805 (heal and
 -- damage parts); Holy Fire 14914, 15261-15267.
 --
 -- What it counts: free Novas gained, free Novas used, and free Novas lost (ran out, or a new proc landed on one you
@@ -21,7 +20,7 @@ S.slash = { "/nova", "/novacharge" }
 S.frameIcon = "Interface\\Icons\\Spell_Holy_HolyNova"
 S.NOVA = { 15237, 15430, 15431, 23455, 23458, 23459, 27799, 27800, 27801, 27803, 27804, 27805 }
 S.HOLY_FIRE = { 14914, 15261, 15262, 15263, 15264, 15265, 15266, 15267 }
-S.proc = { auras = { 1284536 }, max = 1, seconds = 15, overwrite = true }
+S.proc = { auras = { 1284536 }, auraNames = { ["Holy Purpose"] = true }, max = 1, seconds = 10, overwrite = true }
 S.speedMode = "cost"
 S.events = { "SPELL_UPDATE_USABLE", "ACTIONBAR_UPDATE_USABLE" }
 S.counters = { "novas", "paid", "holyfires" }
@@ -40,6 +39,8 @@ S.theme = { frame = "D8D8D8", title = "FFFFFF", accent = "FFF0B0", bg = { 0.06, 
 local NOVA, HF = {}, {}
 for _, id in ipairs(S.NOVA) do NOVA[id] = true end
 for _, id in ipairs(S.HOLY_FIRE) do HF[id] = true end
+local function isNova(E, id) return NOVA[id] or E.Like(id, 15237) end
+local function isHF(E, id) return HF[id] or E.Like(id, 14914) end
 
 -- Holy Nova's mana cost right now: 0 = free, a number = paid, nil = can't be read.
 function S.NovaCost(E)
@@ -65,8 +66,8 @@ function S.OnEvent(E)
 end
 
 function S.OnCast(E, spellID)
-  if HF[spellID] then E.Bump("holyfires") return end
-  if not NOVA[spellID] then return end
+  if isHF(E, spellID) then E.Bump("holyfires") return end
+  if not isNova(E, spellID) then return end
   E.Bump("novas")
   if E.proc.up then E.Spend(1) else E.Bump("paid") end
 end

@@ -24,6 +24,7 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 - Holy Nova healing share and average, plus Holy Nova and Holy Fire damage share
 - Mana-cost check when the buff is hidden
 - Fight and session counts that survive a reload
+- Finds its own spell IDs on the first proc (by name and behaviour) and remembers them, nothing to set up
 - Idle fade, compact strip, click-through and a right-click quick menu
 - Blizzard sounds and textures only, no libraries to install
 
@@ -34,5 +35,6 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 - `/nova sound every|spend|record|off`, `/nova soundfile theme|<name>`
 - `/nova fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/nova meter`: what the damage meter shows for your last fight
-- `/nova learn`, `learn show`, `learn clear`: records spell IDs, buffs and meter lines for checking in game
+- `/nova relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
+- `/nova learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
 - `/nova theme`, `debug`, `report`, `reset` (clears the session)
