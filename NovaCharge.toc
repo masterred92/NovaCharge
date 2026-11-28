@@ -9,6 +9,7 @@
 ## X-Category: Combat
 ## X-Website: https://github.com/masterred92/NovaCharge
 ## X-Curse-Project-ID: 1837935
+## X-Wago-ID: vNAWEEKo
 
 Libs\KennyShared\Compat.lua
 Libs\KennyShared\Core.lua
