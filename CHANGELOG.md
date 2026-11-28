@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0
+- First release: Searing Light free Holy Nova counter for Holy Priests on WoW: Forever.
+- FREE NOVA! flash with the seconds left.
+- Free and paid Nova tally, and Holy Fire casts.
+- Overwritten and expired procs counted as wasted.
+- Holy Nova healing share and average, plus Holy Nova and Holy Fire damage share.
+- Mana-cost check when the buff is hidden.
+- Detection picks itself at login and every pull: the Searing Light buff when the game lets addons read it, else the proc's own cast event or the Holy Nova's cast time or cost; `/nova debug` shows which one is in use.
+- Fight and session counts, idle fade, compact mode, click-through, right-click menu and learn mode.

@@ -1,0 +1,40 @@
+# Nova Charge
+
+Searing Light counter for Holy Priests: flashes FREE NOVA! when Holy Fire's ticks make your next Holy Nova free, counts free Novas used, overwritten or expired, then Holy Nova's healing and damage share from the game's own meter.
+
+Made for **WoW: Forever** (client 1.60.1, Interface 16001). It only shows for a Priest; the colours and alert sound follow the talent tree you have the most points in.
+
+## How the numbers work
+- With Searing Light, every Holy Fire damage tick has a 5/10% chance to make your next Holy Nova cost no mana.
+- Every Holy Nova is counted as **free** (cast on the proc) or **paid**; Holy Fire casts are counted too.
+- **Wasted** free Novas: a new proc landing on one you hadn't used (overwritten), and procs that run out.
+- After combat: Holy Nova's share of your healing and its average, plus Holy Nova's and Holy Fire's share of your damage, from Blizzard's own meter.
+- When the client hides the buff in combat, Nova Charge checks Holy Nova's mana cost instead: 0 mana means the free Nova is up.
+
+Damage and healing numbers are never guessed: in combat the game keeps them secret from addons, so they are read from Blizzard's own meter once the fight ends. If a number can't be read, the box says so.
+
+## Features
+- FREE NOVA! flash with the seconds left
+- Free and paid Nova tally, and Holy Fire casts
+- Overwritten and expired procs counted as wasted
+- Holy Nova healing share and average, plus Holy Nova and Holy Fire damage share
+- Mana-cost check when the buff is hidden
+- Fight and session counts, saved between sessions (`KennyNovaChargeDB`)
+- Idle fade, compact strip, click-through when locked, right-click quick menu
+- Blizzard sounds and textures only
+
+## Slash commands
+- `/nova` (or `/novacharge`): help
+- `/nova test`: 10-second preview of the proc look
+- `/nova lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/nova sound every|spend|record|off`, `/nova soundfile theme|<name>`
+- `/nova fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
+- `/nova meter`: what the damage meter shows for your last fight
+- `/nova learn`, `learn show`, `learn clear`: records spell IDs, buffs and meter lines for checking in game
+- `/nova theme`, `debug`, `report`, `reset` (clears the session)
+
+## Development
+`tests/run.sh <path to wow-ui-source, forever branch>` runs `luac -p`, luacheck, the locale check, the mock-client tests and the checks against Blizzard's Forever API docs.
+
+## License
+MIT, see [LICENSE](LICENSE).
