@@ -25,15 +25,15 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - Blizzard sounds and textures only
 
 ## Slash commands
-- `/nova` (or `/novacharge`): help
-- `/nova test`: 10-second preview of the proc look
-- `/nova lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
-- `/nova sound every|spend|record|off`, `/nova soundfile theme|<name>`
-- `/nova fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
-- `/nova meter`: what the damage meter shows for your last fight
-- `/nova relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
-- `/nova learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
-- `/nova theme`, `debug`, `report`, `reset` (clears the session)
+- `/ncharge` (or `/novacharge`): help
+- `/ncharge test`: 10-second preview of the proc look
+- `/ncharge lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/ncharge sound every|spend|record|off`, `/ncharge soundfile theme|<name>`
+- `/ncharge fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
+- `/ncharge meter`: what the damage meter shows for your last fight
+- `/ncharge relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
+- `/ncharge learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
+- `/ncharge theme`, `debug`, `report`, `reset` (clears the session)
 
 ## Development
 `tests/run.sh <path to wow-ui-source, forever branch>` runs `luac -p`, luacheck, the locale check, the mock-client tests and the checks against Blizzard's Forever API docs.

@@ -29,12 +29,12 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 - Blizzard sounds and textures only, no libraries to install
 
 ### Slash commands
-- `/nova` (or `/novacharge`): help
-- `/nova test`: 10-second preview of the proc look
-- `/nova lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
-- `/nova sound every|spend|record|off`, `/nova soundfile theme|<name>`
-- `/nova fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
-- `/nova meter`: what the damage meter shows for your last fight
-- `/nova relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
-- `/nova learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
-- `/nova theme`, `debug`, `report`, `reset` (clears the session)
+- `/ncharge` (or `/novacharge`): help
+- `/ncharge test`: 10-second preview of the proc look
+- `/ncharge lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/ncharge sound every|spend|record|off`, `/ncharge soundfile theme|<name>`
+- `/ncharge fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
+- `/ncharge meter`: what the damage meter shows for your last fight
+- `/ncharge relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
+- `/ncharge learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
+- `/ncharge theme`, `debug`, `report`, `reset` (clears the session)

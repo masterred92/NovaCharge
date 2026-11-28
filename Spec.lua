@@ -16,7 +16,7 @@ ns.SPEC = S
 
 S.id, S.title, S.class, S.specSkillLine = "NovaCharge", "Nova Charge", "PRIEST", 56
 S.global, S.db = "KennyNovaCharge", "KennyNovaChargeDB"
-S.slash = { "/nova", "/novacharge" }
+S.slash = { "/ncharge", "/novacharge" }
 S.frameIcon = "Interface\\Icons\\Spell_Holy_HolyNova"
 S.NOVA = { 15237, 15430, 15431, 23455, 23458, 23459, 27799, 27800, 27801, 27803, 27804, 27805 }
 S.HOLY_FIRE = { 14914, 15261, 15262, 15263, 15264, 15265, 15266, 15267 }
@@ -24,10 +24,10 @@ S.proc = { auras = { 1284536 }, auraNames = { ["Holy Purpose"] = true }, max = 1
 S.speedMode = "cost"
 S.events = { "SPELL_UPDATE_USABLE", "ACTIONBAR_UPDATE_USABLE" }
 S.counters = { "novas", "paid", "holyfires" }
-S.meter = { type = "healing", main = "novaheal", avgOf = "novas", mainName = L["Holy Nova healing"],
+S.meter = { type = "healing", main = "novaheal", avgOf = "novas", mainName = L["Holy Nova"],
   groups = { { key = "novaheal", label = L["Holy Nova"], ids = S.NOVA },
-             { key = "novadmg", label = L["Nova dmg"], ids = S.NOVA, type = "damage", show = true },
-             { key = "holyfire", label = L["Holy Fire"], ids = S.HOLY_FIRE, type = "damage", show = true } } }
+             { key = "novadmg", label = L["dmg"], ids = S.NOVA, type = "damage", show = true },
+             { key = "holyfire", label = L["Fire"], ids = S.HOLY_FIRE, type = "damage", show = true } } }
 S.text = { up = L["FREE NOVA!"], spent = L["NOVA ON THE HOUSE!"], wasted = L["FREE NOVA LOST"], waiting = L["Waiting for Searing Light..."],
   gainedL = L["free"], spentL = L["used"], classOnly = L["this box only shows on a Priest."],
   noLine = L["No Holy Nova meter line: counting procs only."] }
