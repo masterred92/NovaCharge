@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Nova Charge
-## Notes: Searing Light counter for Holy Priests: flashes FREE NOVA! when Holy Fire's ticks make your next Holy Nova free, counts free Novas used, overwritten or expired, then Holy Nova's healing and damage share from the game's own meter. Blizzard sounds and textures only.
+## Notes: Searing Light counter for Holy Priests: flashes FREE NOVA! when Holy Fire's ticks make your next Holy Nova free, counts free Novas used, overwritten or expired, then Holy Nova's healing and damage share from the game's own meter. The box icon is original art made for this addon by Kenny's team. Blizzard sounds.
 ## Author: Kenny
 ## Version: 1.0.0
 ## SavedVariables: KennyNovaChargeDB

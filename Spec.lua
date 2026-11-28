@@ -22,13 +22,13 @@ S.NOVA = { 15237, 15430, 15431, 23455, 23458, 23459, 27799, 27800, 27801, 27803,
 S.HOLY_FIRE = { 14914, 15261, 15262, 15263, 15264, 15265, 15266, 15267 }
 S.proc = { auras = { 1284536 }, auraNames = { ["Holy Purpose"] = true }, max = 1, seconds = 10, overwrite = true }
 S.speedMode = "cost"
-S.events = { "SPELL_UPDATE_USABLE", "ACTIONBAR_UPDATE_USABLE" }
+S.costEvents = { "SPELL_UPDATE_USABLE", "ACTIONBAR_UPDATE_USABLE" }
 S.counters = { "novas", "paid", "holyfires" }
 S.meter = { type = "healing", main = "novaheal", avgOf = "novas", mainName = L["Holy Nova"],
   groups = { { key = "novaheal", label = L["Holy Nova"], ids = S.NOVA },
              { key = "novadmg", label = L["dmg"], ids = S.NOVA, type = "damage", show = true },
              { key = "holyfire", label = L["Fire"], ids = S.HOLY_FIRE, type = "damage", show = true } } }
-S.text = { up = L["FREE NOVA!"], spent = L["NOVA ON THE HOUSE!"], wasted = L["FREE NOVA LOST"], waiting = L["Waiting for Searing Light..."],
+S.text = { up = L["FREE NOVA!"], spent = L["NOVA ON THE HOUSE!"], wasted = L["FREE NOVA LOST"], wastedShort = L["LOST"], waiting = L["Waiting for Searing Light..."],
   gainedL = L["free"], spentL = L["used"], classOnly = L["this box only shows on a Priest."],
   noLine = L["No Holy Nova meter line: counting procs only."] }
 S.sounds = { heal = 569570, holy = 569211, ward = 569408 }
@@ -58,10 +58,24 @@ function S.OnEvent(E)
   if E.mode ~= "cost" then return end
   local c = S.NovaCost(E)
   if c == nil then return end
-  if c == 0 and not E.proc.up then E.Gain(1, "cost")
+  if c == 0 then
+    S._costJudge = nil
+    if not E.proc.up then E.Gain(1, "cost") end
   elseif c > 0 and E.proc.up then
     local spent = E.LastSpend()
-    if not (spent and ns.Compat.Clock() - spent < 1) then E.proc.up = false; E.Waste("expired", 1); if ns.UI then ns.UI.OnProc(false) end end
+    if spent and ns.Compat.Clock() - spent < 1 then return end
+    local dropT = ns.Compat.Clock()
+    S._costJudge = dropT
+    -- wait: UNIT_SPELLCAST_SUCCEEDED can land after the cost flips back to paid
+    C_Timer.After(0.4, function()
+      if S._costJudge ~= dropT or not E.proc.up then return end
+      local spent2 = E.LastSpend()
+      if spent2 and ns.Compat.Clock() - spent2 < 1 then return end
+      local now = S.NovaCost(E)
+      if now and now > 0 then
+        E.proc.up = false; E.Waste("expired", 1); if ns.UI then ns.UI.OnProc(false) end
+      end
+    end)
   end
 end
 
