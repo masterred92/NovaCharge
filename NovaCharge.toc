@@ -8,6 +8,7 @@
 ## IconTexture: Interface\AddOns\NovaCharge\media\icon
 ## X-Category: Combat
 ## X-Website: https://github.com/masterred92/NovaCharge
+## X-Curse-Project-ID: 1837935
 
 Libs\KennyShared\Compat.lua
 Libs\KennyShared\Core.lua
