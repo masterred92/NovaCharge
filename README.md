@@ -1,5 +1,19 @@
 # Nova Charge
 
+[![MasterRed](https://img.shields.io/badge/MasterRed-Play%20smarter%20%7C%20Know%20more-DB353A?labelColor=141416)](https://github.com/masterred92) ![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-Interface%2016001-C8A165?labelColor=141416) ![Independent developer](https://img.shields.io/badge/Independent-Developer-E7E7EA?labelColor=141416)
+
+**Track free Holy Novas and their healing contribution.**
+
+[Download on CurseForge](https://www.curseforge.com/wow/addons/nova-charge) · [Explore MasterRed addons](https://github.com/masterred92)
+
+## Quick start
+
+1. Install the WoW: Forever version from CurseForge.
+2. Enable the addon at character selection and enter the game on the appropriate class.
+3. Type `/ncharge test` to preview the alert; see the slash commands below for configuration.
+
+## Overview
+
 Searing Light counter for Holy Priests: flashes FREE NOVA! when Holy Fire's ticks make your next Holy Nova free, counts free Novas used, overwritten or expired, then Holy Nova's healing and damage share from the game's own meter.
 
 Made for **WoW: Forever** (client 1.60.1, Interface 16001). It only shows for a Priest; the colours and alert sound follow the talent tree you have the most points in.
@@ -40,3 +54,11 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 
 ## License
 MIT, see [LICENSE](LICENSE).
+
+## More from MasterRed
+
+- [Speed of Light](https://github.com/masterred92/LightSpeed)
+- [Shadow Count](https://github.com/masterred92/ShadowCount)
+- [Complete addon collection](https://github.com/masterred92)
+
+Independent project; not affiliated with Blizzard Entertainment.
