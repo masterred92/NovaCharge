@@ -31,7 +31,7 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 ### Slash commands
 - `/ncharge` (or `/novacharge`): help
 - `/ncharge test`: 10-second preview of the proc look
-- `/ncharge lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/ncharge lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size [w] [h]`, `show` / `hide`
 - `/ncharge sound every|spend|record|off`, `/ncharge soundfile theme|<name>`
 - `/ncharge fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/ncharge meter`: what the damage meter shows for your last fight
